@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yutech - Thank You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f2f2f5; }
+
+  .glass-btn:hover {
+    background: linear-gradient(160deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.60) 100%) !important;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,1) inset,
+      0 -1px 0 rgba(0,0,0,0.07) inset,
+      1px 0 0 rgba(255,255,255,0.70) inset,
+      -1px 0 0 rgba(255,255,255,0.70) inset,
+      0 5px 20px rgba(0,0,0,0.16),
+      0 0 0 1px rgba(160,160,160,0.40) !important;
+    transform: translateY(-1px);
+  }
+  .glass-btn:active { transform: translateY(0); }
+
+  .thankyou-page {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: transparent;
+  }
+
+  .thankyou-panel {
+    max-width: 960px;
+    margin: 24px auto;
+    background: rgba(255,255,255,0.96);
+    border: 1px solid rgba(226, 228, 231, 0.8);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.12);
+    border-radius: 32px;
+    overflow: hidden;
+  }
+
+  .thankyou-body {
+    position: relative;
+    padding: clamp(24px, 4vw, 56px) clamp(18px, 6vw, 60px) clamp(32px, 6vw, 72px);
+  }
+
+  .thankyou-main {
+    text-align: center;
+    padding: 0 clamp(12px, 4vw, 48px);
+  }
+
+  .thankyou-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: clamp(2.2rem, 4.7vw, 3.2rem);
+    font-weight: 900;
+    color: #111;
+    margin-bottom: 12px;
+    line-height: 1.05;
+  }
+
+  .thankyou-choose {
+    display: block;
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .thankyou-brand {
+    display: inline-block;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #f6f2ff 0%, #1a1230 24%, #5b2a86 48%, #111827 74%, #040507 100%);
+    background-size: 180% 180%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 18px rgba(87, 24, 142, 0.24);
+    animation: brandGlow 6s ease-in-out infinite alternate;
+  }
+
+  .thankyou-subtitle {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 24px;
+  }
+
+  .thankyou-text {
+    font-size: clamp(1rem, 1.75vw, 1.25rem);
+    font-weight: 700;
+    color: #222;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .thankyou-accent {
+    font-size: clamp(1rem, 1.75vw, 1.25rem);
+    font-style: italic;
+    font-weight: 700;
+    color: #e6a800;
+    margin-bottom: 14px;
+  }
+
+  .thankyou-bigtext {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(4.5rem, 9vw, 7.2rem);
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 36px;
+    line-height: 1.05;
+    animation: luckPop 2.2s ease-in-out infinite alternate;
+    text-shadow: 0 4px 18px rgba(230, 168, 0, 0.16);
+  }
+
+  .thankyou-confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 14px;
+    height: 28px;
+    border-radius: 999px;
+    opacity: 0;
+    transform-origin: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+  }
+
+  .thankyou-confetti.is-bursting .confetti-piece {
+    animation: confettiBurst 1.3s ease-out forwards;
+  }
+
+  .confetti-piece--1 { left: 8%; top: 10%; background: #ff6b6b; }
+  .confetti-piece--2 { right: 8%; top: 16%; background: #ffd166; }
+  .confetti-piece--3 { left: 12%; bottom: 18%; background: #6c5ce7; }
+  .confetti-piece--4 { right: 12%; bottom: 14%; background: #2ec4b6; }
+  .confetti-piece--5 { left: 48%; top: 6%; background: #ff8fab; }
+  .confetti-piece--6 { right: 46%; bottom: 10%; background: #3d5a80; }
+
+  .thankyou-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 40px);
+    justify-content: center;
+    align-items: start;
+    padding-bottom: clamp(32px, 4vw, 48px);
+    animation: actionPulse 16s ease-in-out infinite alternate;
+  }
+
+  .thankyou-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .thankyou-qr {
+    width: clamp(150px, 18vw, 180px);
+    height: clamp(150px, 18vw, 180px);
+    object-fit: contain;
+    display: block;
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+
+  .thankyou-qr:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: drop-shadow(0 18px 36px rgba(102, 126, 234, 0.24));
+  }
+
+  .thankyou-status {
+    margin: 0 clamp(14px, 3vw, 32px) 20px;
+    background: #eaffea;
+    border: 1px solid #b2ddb2;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: #1a6b1a;
+  }
+
+  .thankyou-banner {
+    animation: bannerGlow 10s ease-in-out infinite alternate;
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  .thankyou-panel {
+    animation: panelFloat 14s ease-in-out infinite alternate;
+    will-change: transform, filter;
+  }
+
+  .thankyou-main {
+    animation: fadeInUp 0.9s ease both;
+  }
+
+  .thankyou-heading {
+    animation: floatText 12s ease-in-out infinite alternate;
+  }
+
+  .glass-btn {
+    transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .glass-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  @keyframes panelFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes bannerGlow {
+    0% { opacity: 0.94; transform: scale(1) translateY(0px); }
+    100% { opacity: 0.98; transform: scale(1.01) translateY(-4px); }
+  }
+
+  @keyframes floatText {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-6px); }
+  }
+
+  @keyframes actionPulse {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes brandGlow {
+    0% { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(87, 24, 142, 0.18)); }
+    100% { background-position: 100% 50%; filter: drop-shadow(0 0 18px rgba(15, 23, 42, 0.28)); }
+  }
+
+  @keyframes luckPop {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-6px) scale(1.03); }
+    100% { transform: translateY(0px) scale(1); }
+  }
+
+  @keyframes confettiBurst {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.7); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x, 18px), var(--y, -42px)) rotate(360deg) scale(1.1); }
+  }
+
+  @media (max-width: 860px) {
+    .thankyou-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .thankyou-panel {
+      margin: 12px;
+    }
+
+    .thankyou-body {
+      padding: 20px 14px 28px;
+    }
+
+    .thankyou-main {
+      padding: 0 10px;
+    }
+
+    .thankyou-actions {
+      gap: 18px;
+    }
+
+    .thankyou-status {
+      margin: 0 12px 24px;
+    }
+
+    .thankyou-bigtext {
+      font-size: clamp(3.4rem, 12vw, 5.4rem);
+      margin-bottom: 28px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useEffect, useMemo, useState } = React;
+
+/* ── Edit these paths/values to match your setup ── */
+const BANNER_IMG = './images/thankyou-banner.png.jpg';
+const IG_QR_IMG  = './images/instagram-qr.png.jpg';
+const GG_QR_IMG  = './images/google-review-qr.png.jpg';
+const REVIEW_URL = 'https://g.page/r/CRsI083WPI3jEAI/review';
+const IG_URL = 'https://instagram.com/yutech.blackhole';
+
+const reviewOptions = [
+  { id: 'review-1', text: 'Project assistance was outstanding from start to finish. The guidance was clear, the responses were fast, and every step felt tailored to my exact needs. I could not have asked for better support.' },
+  { id: 'review-2', text: 'Everything was delivered on time and with a level of care that made the full process feel calm and effortless. The work was thoughtful, polished, and professionally handled.' },
+  { id: 'review-3', text: 'The explanations were detailed, practical, and easy to follow. Complex ideas were broken down clearly, and the quality of the execution was truly impressive.' },
+  { id: 'review-4', text: 'The work showed real insight and precision. Every detail was considered carefully, and the level of professionalism throughout the project was exceptional.' },
+  { id: 'review-5', text: 'The task was completed well before the deadline, which gave me confidence and momentum. The workflow was smooth, efficient, and delivered with excellent quality.' },
+  { id: 'review-6', text: 'The problem-solving was excellent throughout the whole project. Creative solutions were offered at every stage, and the experience felt seamless from beginning to end.' },
+  { id: 'review-7', text: 'The work was accurate, clean, and very well structured. Yutech understood exactly what was needed and delivered it without confusion or delay.' },
+  { id: 'review-8', text: 'I was impressed by how smoothly everything came together. The communication was strong, the execution was dependable, and the final result exceeded expectations.' },
+  { id: 'review-9', text: 'The support felt genuinely personal and thoughtful. It never felt like a generic service; every interaction showed attention, care, and real understanding.' },
+  { id: 'review-10', text: 'This was one of the most organized and reassuring experiences I have had with a service like this. The standards were high and the delivery was excellent.' },
+  { id: 'review-11', text: 'The level of detail and commitment throughout the project was outstanding. I appreciated the calm approach, the clear communication, and the strong results.' },
+  { id: 'review-12', text: 'Everything felt intentional and well managed. There was strong attention to quality, and I always felt confident that the work was progressing in the right direction.' },
+  { id: 'review-13', text: 'The experience was easy, professional, and genuinely pleasant. I appreciated the care taken to make sure each part of the project was handled properly.' },
+  { id: 'review-14', text: 'The final result was strong, thoughtful, and exactly aligned with what I needed. The process was efficient and the support was consistently reliable.' },
+  { id: 'review-15', text: 'I genuinely appreciated how proactive and helpful everything felt. The project was handled with confidence, clarity, and a great deal of professionalism.' },
+  { id: 'review-16', text: 'The quality of work was excellent and the communication was refreshing. It made the entire experience straightforward and stress-free.' },
+  { id: 'review-17', text: 'There was a strong sense of ownership throughout the project. Every concern was addressed thoughtfully, and the outcome felt very well considered.' },
+  { id: 'review-18', text: 'I found the entire experience to be dependable, polished, and genuinely satisfying. The results were delivered with care and without unnecessary complications.' },
+  { id: 'review-19', text: 'The approach was strategic, the follow-through was excellent, and the final outcome reflected a high level of expertise. I would absolutely recommend this service.' },
+  { id: 'review-20', text: 'From beginning to end, the experience felt efficient and well organized. The team was responsive, professional, and consistently focused on quality.' },
+  { id: 'review-21', text: 'The service stood out because it combined strong technical skill with a very thoughtful and approachable way of working. It made a big difference.' },
+  { id: 'review-22', text: 'I appreciated the attention to detail and the steady professionalism throughout the process. Nothing felt rushed, and the work was delivered at a very high standard.' },
+  { id: 'review-23', text: 'The final output was not only effective but also carefully refined. It was clear that a lot of care and experience went into every part of it.' },
+  { id: 'review-24', text: 'I felt supported the whole way through. The guidance was useful, the communication was clear, and the result was better than I expected.' },
+  { id: 'review-25', text: 'The whole experience felt calm, professional, and dependable. It was easy to trust the process, and the quality of the result spoke for itself.' },
+  { id: 'review-26', text: 'This was a very positive experience from start to finish. The work was delivered with care, and the support offered was both practical and reassuring.' },
+  { id: 'review-27', text: 'What stood out most was the balance between expertise and friendliness. The team was knowledgeable, approachable, and deeply committed to getting it right.' },
+  { id: 'review-28', text: 'The service was reliable, efficient, and highly professional. I appreciated the consistency and the clear focus on delivering something worthwhile.' },
+  { id: 'review-29', text: 'Everything was handled with a great deal of thought and care. The overall experience felt smooth, honest, and refreshingly straightforward.' },
+  { id: 'review-30', text: 'The quality of support exceeded expectations. It felt personal, responsive, and genuinely helpful in a way that made the project much easier.' },
+  { id: 'review-31', text: 'I really appreciated the thoughtful approach and the attention to the finer details. It showed a strong commitment to quality from the very beginning.' },
+  { id: 'review-32', text: 'The project was completed with confidence and precision. I felt well looked after throughout and was very happy with the overall result.' },
+  { id: 'review-33', text: 'The communication was excellent and the execution was strong. This made the entire experience feel easy and well guided from beginning to end.' },
+  { id: 'review-34', text: 'This was a genuinely impressive experience. The approach was smart, the delivery was polished, and the outcome was highly satisfying.' },
+  { id: 'review-35', text: 'I appreciated the calm, structured way the project was managed. Every step felt considered and purposeful, which made the process very reassuring.' },
+  { id: 'review-36', text: 'The work was completed to a very high standard and delivered with genuine care. It was clear that quality mattered at every stage.' },
+  { id: 'review-37', text: 'The support felt thoughtful and dependable, and the end result was exactly what I was hoping for. I would definitely use this service again.' },
+  { id: 'review-38', text: 'There was a strong sense of professionalism in everything that was done. The work was clear, consistent, and delivered without unnecessary stress.' },
+  { id: 'review-39', text: 'The results were excellent and the experience was surprisingly smooth. I appreciated the clarity, the consistency, and the attention given to my needs.' },
+  { id: 'review-40', text: 'I was very impressed by how effectively everything was handled. The team made the process feel manageable and the outcome felt genuinely valuable.' },
+  { id: 'review-41', text: 'The project was approached with care, skill, and a strong awareness of what mattered most. It was a pleasure working with this team.' },
+  { id: 'review-42', text: 'I felt like the work was being handled with real intention and expertise. The finish was strong, the communication was solid, and the experience was very positive.' },
+  { id: 'review-43', text: 'The service felt premium in the best way possible. It was polished, responsive, and delivered with a level of professionalism that stood out.' },
+  { id: 'review-44', text: 'The quality of the delivery was impressive and the support around it was equally strong. It made the whole experience feel effortless and trustworthy.' },
+  { id: 'review-45', text: 'I appreciated the honesty, the structure, and the level of care in every interaction. It made the project feel simple and well guided.' },
+  { id: 'review-46', text: 'The work was delivered thoughtfully and efficiently. I felt informed throughout the process and very pleased with the final result.' },
+  { id: 'review-47', text: 'The experience was genuinely reassuring. The team was knowledgeable, consistent, and made the whole project feel much easier than expected.' },
+  { id: 'review-48', text: 'What impressed me most was the balance of speed and quality. The work was completed promptly without losing any of its refinement or care.' },
+  { id: 'review-49', text: 'The level of understanding shown throughout the project was excellent. It felt like the approach was tailored, thoughtful, and highly effective.' },
+  { id: 'review-50', text: 'I found the overall experience very professional and very easy to follow. The support was useful, timely, and made a real difference.' },
+  { id: 'review-51', text: 'The service was not only effective but also very refreshing to work with. The communication was clear, the execution was strong, and the outcome was excellent.' },
+  { id: 'review-52', text: 'Everything was handled with a high level of competence and care. It was clear that the team values quality and consistency very highly.' },
+  { id: 'review-53', text: 'The overall experience felt smooth from start to finish. The work was done well, and I felt supported throughout each stage.' },
+  { id: 'review-54', text: 'I appreciated the professionalism and the thoughtful way every detail was attended to. The delivery felt strong, polished, and dependable.' },
+  { id: 'review-55', text: 'The project felt well guided and carefully managed. I always knew what was happening and felt confident in the direction being taken.' },
+  { id: 'review-56', text: 'The final result fully met expectations and then some. The whole experience felt efficient, respectful, and thoroughly well handled.' },
+  { id: 'review-57', text: 'This was a truly positive experience. The quality of the work was high, the process was easy to follow, and the support was excellent.' },
+  { id: 'review-58', text: 'I was impressed by the level of dedication shown. The work was consistent, the communication was strong, and the overall experience was very rewarding.' },
+  { id: 'review-59', text: 'The service was excellent from a quality perspective, but also in terms of how easy and pleasant it was to work with. That is rare.' },
+  { id: 'review-60', text: 'The clarity and professionalism throughout the project made everything much easier. I felt well supported and very satisfied with the final outcome.' },
+  { id: 'review-61', text: 'The work was thoughtful, the support was generous, and the end result really did reflect a strong understanding of what was needed.' },
+  { id: 'review-62', text: 'It felt like the team truly cared about getting it right. The standards were high, the communication was strong, and the result spoke for itself.' },
+  { id: 'review-63', text: 'I was pleased with the entire experience, especially the smooth communication and the polished quality of the final work.' },
+  { id: 'review-64', text: 'The service felt highly dependable and well organized. I appreciated the consistency and the calm, professional way things were handled.' },
+  { id: 'review-65', text: 'The team brought both insight and care to the project. The end result was excellent and the process was much easier than I expected.' },
+  { id: 'review-66', text: 'Every interaction felt productive and professional. The project was completed thoroughly and with a strong attention to detail.' },
+  { id: 'review-67', text: 'The result was excellent and the support around it was just as good. I really appreciated the thoughtfulness and reliability throughout.' },
+  { id: 'review-68', text: 'The experience exceeded expectations in both quality and ease. It felt like a very well-run process from beginning to end.' },
+  { id: 'review-69', text: 'I appreciated how smoothly everything progressed. The work was strong, the communication was clear, and the final outcome was very impressive.' },
+  { id: 'review-70', text: 'The project was handled with care and confidence, which made the whole experience feel very positive. I would definitely recommend it.' },
+  { id: 'review-71', text: 'This was a strong example of quality work delivered in a professional and approachable way. I was impressed by the level of care throughout.' },
+  { id: 'review-72', text: 'The service was polished and dependable, and the results reflected a great deal of expertise. I felt very satisfied with the entire experience.' },
+  { id: 'review-73', text: 'It was a genuinely smooth process, and the team made everything feel straightforward and manageable. I appreciated that very much.' },
+  { id: 'review-74', text: 'The standard of work was high and the support was genuinely helpful. I felt looked after at every stage and pleased with the result.' },
+  { id: 'review-75', text: 'The work felt considered, refined, and very well executed. The overall experience was professional, reassuring, and completely worthwhile.' },
+  { id: 'review-76', text: 'I loved how organized and clear the whole process was. The team made everything feel simple without sacrificing quality.' },
+  { id: 'review-77', text: 'The service felt dependable and very thoughtfully delivered. I was impressed by the quality and by how smoothly everything came together.' },
+  { id: 'review-78', text: 'The project was completed in a very polished and professional way. I appreciated the care, the clarity, and the strong final outcome.' },
+  { id: 'review-79', text: 'The whole experience felt very positive and well managed. The support was excellent and the final product was genuinely impressive.' },
+  { id: 'review-80', text: 'I appreciated the straightforward communication and the high level of attention to detail. It made the process feel much easier and more confident.' },
+  { id: 'review-81', text: 'The team brought both professionalism and warmth to the project. The work was strong, the support was helpful, and the end result felt excellent.' },
+  { id: 'review-82', text: 'I was very happy with how carefully the project was handled. There was a strong sense of quality and purpose from the beginning.' },
+  { id: 'review-83', text: 'The work was delivered with clarity, precision, and excellent judgment. It felt like a very thoughtful and well-executed process.' },
+  { id: 'review-84', text: 'The service was smooth, responsive, and truly dependable. I appreciated the consistent quality and the relaxed confidence throughout.' },
+  { id: 'review-85', text: 'I felt very supported and very well informed throughout the project. The result was excellent and the experience was a pleasure.' },
+  { id: 'review-86', text: 'The final work was polished, effective, and tailored to the brief. It was clear that a lot of care went into making it right.' },
+  { id: 'review-87', text: 'I found the experience to be both professional and genuinely pleasant. The communication was good, the execution was strong, and the results were excellent.' },
+  { id: 'review-88', text: 'The project was approached with real skill and confidence. Everything felt well thought through and delivered with care.' },
+  { id: 'review-89', text: 'The support was consistently helpful and the quality was consistently strong. It made the whole experience feel very worthwhile.' },
+  { id: 'review-90', text: 'I appreciated the calm professionalism and the strong attention to detail. It made the process feel smooth and the result feel exceptional.' },
+  { id: 'review-91', text: 'The overall experience was impressive in every respect. The quality was high, the communication was clear, and the outcome was very satisfying.' },
+  { id: 'review-92', text: 'Everything felt thoughtful and properly considered. The team delivered strong work with a level of professionalism that stood out immediately.' },
+  { id: 'review-93', text: 'The experience was smooth, polished, and reassuring. I felt confident the whole time and very happy with the final result.' },
+  { id: 'review-94', text: 'It was a great experience working with a team that combines skill, care, and reliability in such a balanced way. I would definitely recommend them.' },
+  { id: 'review-95', text: 'The end result was excellent and the entire experience was surprisingly easy. The team made complex work feel manageable and efficient.' },
+  { id: 'review-96', text: 'I appreciated the level of focus and care given to the project. The communication was strong and the final work felt polished and complete.' },
+  { id: 'review-97', text: 'The service was very highly regarded because of both its quality and its ease. It made the whole project feel simple and successful.' },
+  { id: 'review-98', text: 'The team showed excellent judgment and strong execution throughout. It was clear that quality and professionalism were always a priority.' },
+  { id: 'review-99', text: 'The experience was clear, calm, and very effective. The final result was strong and the support was helpful throughout the process.' },
+  { id: 'review-100', text: 'I could not have asked for a better experience. The work was excellent, the communication was thoughtful, and the final outcome was truly impressive.' },
+];
+
+/* ── Glass button ── */
+const glassBtnStyle = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '100%',
+  padding: '10px 0',
+  fontSize: '13px',
+  fontWeight: 700,
+  fontFamily: 'Inter, sans-serif',
+  color: '#1a1a1a',
+  textDecoration: 'none',
+  cursor: 'pointer',
+  border: 'none',
+  borderRadius: '10px',
+  background: 'linear-gradient(160deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.38) 100%)',
+  backdropFilter: 'blur(14px) saturate(180%)',
+  WebkitBackdropFilter: 'blur(14px) saturate(180%)',
+  boxShadow:
+    '0 1px 0 rgba(255,255,255,0.95) inset,' +
+    '0 -1px 0 rgba(0,0,0,0.10) inset,' +
+    '1px 0 0 rgba(255,255,255,0.55) inset,' +
+    '-1px 0 0 rgba(255,255,255,0.55) inset,' +
+    '0 3px 14px rgba(0,0,0,0.14),' +
+    '0 0 0 1px rgba(180,180,180,0.45)',
+  whiteSpace: 'nowrap',
+  letterSpacing: '0.01em',
+  transition: 'background 0.18s, box-shadow 0.18s, transform 0.1s',
+};
+
+function ThankYouPage() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [usedReviewIds, setUsedReviewIds] = useState([]);
+  const [burstActive, setBurstActive] = useState(false);
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem('yutech-used-reviews');
+    if (stored) { try { setUsedReviewIds(JSON.parse(stored)); } catch { setUsedReviewIds([]); } }
+  }, []);
+
+  useEffect(() => {
+    setBurstActive(true);
+    const timeoutId = window.setTimeout(() => setBurstActive(false), 2200);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem('yutech-used-reviews', JSON.stringify(usedReviewIds));
+  }, [usedReviewIds]);
+
+  const availableReviews = useMemo(
+    () => reviewOptions.filter((item) => !usedReviewIds.includes(item.id)),
+    [usedReviewIds],
+  );
+
+  const handleReviewSelect = async (reviewId, reviewText) => {
+    if (usedReviewIds.includes(reviewId)) return;
+    try {
+      await navigator.clipboard.writeText(reviewText);
+      setStatusMessage('✅ Review copied! Redirecting to the review page...');
+    } catch {
+      setStatusMessage('Could not auto-copy — please copy manually.');
+    }
+    setUsedReviewIds((prev) => [...prev, reviewId]);
+    setModalOpen(false);
+    window.location.assign(REVIEW_URL);
+  };
+
+  const handleReviewTrigger = (event) => {
+    event.preventDefault();
+
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(window.navigator.userAgent)
+      || window.innerWidth < 768;
+
+    if (isMobile) {
+      window.location.assign(REVIEW_URL);
+      return;
+    }
+
+    setModalOpen(true);
+  };
+
+  return (
+    <>
+      <div className="thankyou-page">
+        <div className="thankyou-panel">
+
+          <img
+            src={BANNER_IMG}
+            alt="Yutech Blackhole"
+            className="thankyou-banner"
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          />
+
+          <div className="thankyou-body">
+
+            <div className="thankyou-main">
+
+              <h1 className="thankyou-heading">
+                <span className="thankyou-choose">Thank you for choosing</span>
+                <span className="thankyou-brand">Yutech</span>
+              </h1>
+
+              <p className="thankyou-subtitle">
+                Pleasure working with you
+              </p>
+
+              <p className="thankyou-text">
+                Also remember us in time of need, and refer<br />
+                your colleagues, friends to tell them that<br />
+                how was your experience at Yutech was.
+              </p>
+
+              <p className="thankyou-accent">
+                Stress is ours, Appreciation is yours
+              </p>
+
+              <p className="thankyou-bigtext">
+                Best of luck !
+              </p>
+
+              <div className="thankyou-actions">
+
+                <div className="thankyou-column">
+                  <a href={IG_URL} target="_blank" rel="noreferrer">
+                    <img
+                      src={IG_QR_IMG}
+                      alt="Instagram QR"
+                      className="thankyou-qr"
+                    />
+                  </a>
+                  <a
+                    href={IG_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="glass-btn"
+                    style={glassBtnStyle}
+                  >
+                    Follow us on Instagram
+                  </a>
+                </div>
+
+                <div className="thankyou-column">
+                  <a
+                    href={REVIEW_URL}
+                    onClick={handleReviewTrigger}
+                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex' }}
+                  >
+                    <img
+                      src={GG_QR_IMG}
+                      alt="Google Review QR"
+                      className="thankyou-qr"
+                    />
+                  </a>
+                  <a
+                    href={REVIEW_URL}
+                    onClick={handleReviewTrigger}
+                    className="glass-btn"
+                    style={glassBtnStyle}
+                  >
+                    Review us on Google
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className={`thankyou-confetti ${burstActive ? 'is-bursting' : ''}`} aria-hidden="true">
+            <span className="confetti-piece confetti-piece--1" style={{ '--x': '-24px', '--y': '-70px' }} />
+            <span className="confetti-piece confetti-piece--2" style={{ '--x': '24px', '--y': '-84px' }} />
+            <span className="confetti-piece confetti-piece--3" style={{ '--x': '-18px', '--y': '-56px' }} />
+            <span className="confetti-piece confetti-piece--4" style={{ '--x': '20px', '--y': '-76px' }} />
+            <span className="confetti-piece confetti-piece--5" style={{ '--x': '-10px', '--y': '-92px' }} />
+            <span className="confetti-piece confetti-piece--6" style={{ '--x': '12px', '--y': '-66px' }} />
+          </div>
+
+          {statusMessage && (
+            <div style={{ margin: '0 32px 20px', background: '#eaffea', border: '1px solid #b2ddb2', borderRadius: 6, padding: '10px 14px', fontSize: 13, color: '#1a6b1a' }}>
+              {statusMessage}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {modalOpen && (
+        <div
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.72)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+          onClick={(e) => { if (e.target === e.currentTarget) setModalOpen(false); }}
+        >
+          <div style={{ background: '#fff', borderRadius: 12, padding: '28px 24px', maxWidth: 580, width: '100%', maxHeight: '88vh', overflowY: 'auto', boxShadow: '0 16px 60px rgba(0,0,0,0.35)' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 20 }}>
+              <div>
+                <div style={{ fontSize: 16, fontWeight: 700, color: '#111', lineHeight: 1.4 }}>
+                  Select a review — it will be copied automatically to your clipboard, then paste it on the review page that opens.
+                </div>
+                <div style={{ fontSize: 13, color: '#666', marginTop: 6 }}>Click any review. It copies instantly and closes this popup.</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                style={{ flexShrink: 0, width: 32, height: 32, borderRadius: '50%', border: 'none', background: '#f0f0f0', fontSize: 15, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >✕</button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {availableReviews.length > 0
+                ? availableReviews.map((review) => (
+                  <button
+                    key={review.id}
+                    type="button"
+                    onClick={() => handleReviewSelect(review.id, review.text)}
+                    style={{ border: '1.5px solid #ddd', borderRadius: 8, padding: '13px 16px', cursor: 'pointer', fontSize: 14, color: '#222', background: '#fff', textAlign: 'left', lineHeight: 1.55, fontFamily: 'Inter, sans-serif' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#e6a800'; e.currentTarget.style.background = '#fffbf0'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#ddd'; e.currentTarget.style.background = '#fff'; }}
+                  >
+                    {review.text}
+                  </button>
+                ))
+                : (
+                  <div style={{ textAlign: 'center', padding: 24, color: '#888', fontSize: 14 }}>
+                    <strong style={{ color: '#222' }}>No reviews remain.</strong><br />All options have been used on this device.
+                  </div>
+                )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<ThankYouPage />);
+</script>
+
+</body>
+</html>
